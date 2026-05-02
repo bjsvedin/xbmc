@@ -69,7 +69,7 @@ public:
   std::string GetMacAddress() const override { return {}; }
   void GetMacAddressRaw(char[6]) const override {}
   bool GetHostMacAddress(unsigned long, std::string&) const override { return false; }
-  std::string GetCurrentIPAddress() const override
+  std::string GetCurrentIPv4Address() const override
   {
     ExpectInterfaceListLocked(m_mutex);
     return "192.0.2.1";
@@ -80,6 +80,16 @@ public:
     return "255.255.255.0";
   }
   std::string GetCurrentDefaultGateway() const override
+  {
+    ExpectInterfaceListLocked(m_mutex);
+    return {};
+  }
+  std::string GetCurrentIPv6Address() const override
+  {
+    ExpectInterfaceListLocked(m_mutex);
+    return {};
+  }
+  std::string GetCurrentIPv6DefaultGateway() const override
   {
     ExpectInterfaceListLocked(m_mutex);
     return {};

@@ -29,9 +29,11 @@ public:
 
   // The browser doesn't expose the real interface addresses; loopback at least
   // gives CNetworkBase::HasInterfaceForIP() a subnet to match against.
-  std::string GetCurrentIPAddress() const override { return "127.0.0.1"; }
+  std::string GetCurrentIPv4Address() const override { return "127.0.0.1"; }
   std::string GetCurrentNetmask() const override { return "255.0.0.0"; }
   std::string GetCurrentDefaultGateway() const override { return "127.0.0.1"; }
+  std::string GetCurrentIPv6Address() const override { return {}; }
+  std::string GetCurrentIPv6DefaultGateway() const override { return {}; }
 };
 
 class CNetworkWasm : public CNetworkBase
