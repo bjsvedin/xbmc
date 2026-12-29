@@ -67,13 +67,18 @@ bool InitDirectoriesLinux(UserDirectoriesLocation loc)
    special://xbmc/          => [read-only] system directory (/usr/share/kodi)
    special://home/          => [read-write] user's directory that will override special://kodi/ system-wide
    installations like skins, screensavers, etc.
-   ($HOME/.kodi)
+   ($XDG_DATA_HOME/kodi)
    NOTE: XBMC will look in both special://xbmc/addons and special://home/addons for addons.
    special://masterprofile/ => [read-write] userdata of master profile. It will by default be
-   mapped to special://home/userdata ($HOME/.kodi/userdata)
+   mapped to special://home/userdata ($XDG_DATA_HOME/kodi/userdata)
    special://profile/       => [read-write] current profile's userdata directory.
    Generally special://masterprofile for the master profile or
    special://masterprofile/profiles/<profile_name> for other profiles.
+   special://temp/          => [read-write] temporary and cache files ($XDG_CACHE_HOME/kodi)
+   special://logpath/       => [read-write] log files ($XDG_STATE_HOME/kodi)
+
+   KODI_DATA replaces special://home/ and moves temp and log files to its temp subdirectory.
+   KODI_TEMP replaces both special://temp/ and special://logpath/.
 
    NOTE: All these root directories are lowercase. Some of the sub-directories
    might be mixed case.
@@ -82,32 +87,44 @@ bool InitDirectoriesLinux(UserDirectoriesLocation loc)
 #if defined(TARGET_POSIX) && !defined(TARGET_DARWIN)
   std::string appPath;
   std::string appName = CCompileInfo::GetAppName();
-  std::string dotLowerAppName = "." + appName;
-  StringUtils::ToLower(dotLowerAppName);
+  std::string lowerAppName = appName;
+  StringUtils::ToLower(lowerAppName);
   const char* envAppHome = "KODI_HOME";
   const char* envAppBinHome = "KODI_BIN_HOME";
   const char* envAppTemp = "KODI_TEMP";
 
+  const auto getXdgPath = [&lowerAppName](const char* envVar, const char* defaultDir)
+  {
+    const char* xdgDir = getenv(envVar);
+    // The XDG specification requires relative paths to be ignored
+    if (xdgDir && xdgDir[0] == '/')
+      return URIUtils::AddFileToFolder(xdgDir, lowerAppName);
+
+    const char* envHome = getenv("HOME");
+    return URIUtils::AddFileToFolder(envHome ? envHome : "/root", defaultDir, lowerAppName);
+  };
+
   std::string userHome;
-  if (getenv("KODI_DATA"))
-    userHome = getenv("KODI_DATA");
-  else if (getenv("HOME"))
-  {
-    userHome = getenv("HOME");
-    userHome.append("/" + dotLowerAppName);
-  }
-  else
-  {
-    userHome = "/root";
-    userHome.append("/" + dotLowerAppName);
-  }
-
   std::string strTempPath;
-  if (getenv(envAppTemp))
-    strTempPath = getenv(envAppTemp);
-  else
+  std::string strLogPath;
+  if (getenv("KODI_DATA"))
+  {
+    userHome = getenv("KODI_DATA");
     strTempPath = userHome + "/temp";
+    strLogPath = strTempPath;
+  }
+  else
+  {
+    userHome = getXdgPath("XDG_DATA_HOME", ".local/share");
+    strTempPath = getXdgPath("XDG_CACHE_HOME", ".cache");
+    strLogPath = getXdgPath("XDG_STATE_HOME", ".local/state");
+  }
 
+  if (getenv(envAppTemp))
+  {
+    strTempPath = getenv(envAppTemp);
+    strLogPath = strTempPath;
+  }
 
   std::string binaddonAltDir;
   if (getenv("KODI_BINADDON_PATH"))
@@ -148,7 +165,7 @@ bool InitDirectoriesLinux(UserDirectoriesLocation loc)
     CSpecialProtocol::SetHomePath(userHome);
     CSpecialProtocol::SetMasterProfilePath(userHome + "/userdata");
     CSpecialProtocol::SetTempPath(strTempPath);
-    CSpecialProtocol::SetLogPath(strTempPath);
+    CSpecialProtocol::SetLogPath(strLogPath);
 
     CreateUserDirs();
 
