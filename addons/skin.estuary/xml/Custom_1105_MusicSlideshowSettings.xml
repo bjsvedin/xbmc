@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<window type="dialog" id="1105">
+	<defaultcontrol always="true">11200</defaultcontrol>
+	<include>Animation_DialogPopupOpenClose</include>
+	<controls>
+		<control type="group">
+			<centerleft>50%</centerleft>
+			<centertop>50%</centertop>
+			<width>1000</width>
+			<height>360</height>
+			<animation effect="fade" time="200">VisibleChange</animation>
+			<include content="DialogBackgroundCommons">
+				<param name="width" value="1000" />
+				<param name="height" value="80" />
+				<param name="header_label" value="$LOCALIZE[108]" />
+				<param name="header_id" value="1" />
+			</include>
+			<control type="group">
+				<left>0</left>
+				<top>80</top>
+				<control type="grouplist" id="11200">
+					<width>1000</width>
+					<height>360</height>
+					<itemgap>0</itemgap>
+					<onup>11200</onup>
+					<ondown>11200</ondown>
+					<orientation>vertical</orientation>
+					<include>MusicSlideshowSettingsContent</include>
+				</control>
+			</control>
+		</control>
+	</controls>
+</window>
