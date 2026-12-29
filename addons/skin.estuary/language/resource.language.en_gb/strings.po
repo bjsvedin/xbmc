@@ -1004,3 +1004,13 @@ msgstr ""
 msgctxt "#31615"
 msgid "Subtitle language"
 msgstr ""
+
+#: /xml/SkinSettings.xml
+msgctxt "#31900"
+msgid "Fade time between images"
+msgstr ""
+
+#: /xml/Includes_SettingsDialog.xml
+msgctxt "#31901"
+msgid "Lyrics position"
+msgstr ""

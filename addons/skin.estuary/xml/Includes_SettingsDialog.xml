@@ -227,6 +227,20 @@
 			<label2>[B]$INFO[Skin.String(LyricScript_Path)][/B]</label2>
 			<onclick>Skin.SetAddon(LyricScript_Path,xbmc.python.lyrics)</onclick>
 		</control>
+		<control type="button" id="22109">
+			<include>DialogSettingButton</include>
+			<label>$LOCALIZE[31901]</label>
+			<label2>[B]$VAR[MusicLyricsPositionLabelVar][/B]</label2>
+			<onclick condition="String.IsEqual(Skin.String(MusicLyricsPosition),full)">Skin.SetString(MusicLyricsPosition,right)</onclick>
+			<onclick condition="String.IsEqual(Skin.String(MusicLyricsPosition),left)">Skin.SetString(MusicLyricsPosition,full)</onclick>
+			<onclick condition="String.IsEmpty(Skin.String(MusicLyricsPosition)) | String.IsEqual(Skin.String(MusicLyricsPosition),right)">Skin.SetString(MusicLyricsPosition,left)</onclick>
+		</control>
+		<control type="button" id="22108">
+			<include>DialogSettingButton</include>
+			<label>$LOCALIZE[108]</label>
+			<onclick>Dialog.Close(1101)</onclick>
+			<onclick>ActivateWindow(1105)</onclick>
+		</control>
 		<control type="button" id="22107">
 			<include>DialogSettingButton</include>
 			<label>$LOCALIZE[31083]</label>

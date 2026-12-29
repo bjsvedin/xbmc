@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<includes>
+	<expression name="music_slideshow_active">Skin.HasSetting(MusicSlideshow) + !String.IsEmpty(Skin.String(MusicSlideshowPath))</expression>
+	<expression name="music_lyrics_visible">!Skin.HasSetting(HideLyrics) + !String.IsEmpty(MusicPlayer.Lyrics)</expression>
+	<variable name="MusicLyricsPositionLabelVar">
+		<value condition="String.IsEqual(Skin.String(MusicLyricsPosition),left)">$LOCALIZE[39162]</value>
+		<value condition="String.IsEqual(Skin.String(MusicLyricsPosition),full)">$LOCALIZE[244]</value>
+		<value>$LOCALIZE[39164]</value>
+	</variable>
+	<variable name="MusicBackgroundModeIconVar">
+		<value condition="$EXP[music_slideshow_active]">osd/fullscreen/buttons/slideshow.png</value>
+		<value>osd/fullscreen/buttons/visualisation.png</value>
+	</variable>
+	<variable name="MusicSlideshowTimeVar">
+		<value condition="!String.IsEmpty(Skin.String(MusicSlideshowTime))">$INFO[Skin.String(MusicSlideshowTime)]</value>
+		<value>10</value>
+	</variable>
+	<variable name="MusicSlideshowDimLabelVar">
+		<value condition="String.IsEmpty(Skin.String(MusicSlideshowDim)) | String.IsEqual(Skin.String(MusicSlideshowDim),0)">$LOCALIZE[351]</value>
+		<value>$INFO[Skin.String(MusicSlideshowDim)] %</value>
+	</variable>
+	<!-- dim percentage -> alpha of the black overlay drawn on top of the slideshow -->
+	<variable name="MusicSlideshowDimVar">
+		<value condition="String.IsEqual(Skin.String(MusicSlideshowDim),20)">33FFFFFF</value>
+		<value condition="String.IsEqual(Skin.String(MusicSlideshowDim),40)">66FFFFFF</value>
+		<value condition="String.IsEqual(Skin.String(MusicSlideshowDim),60)">99FFFFFF</value>
+		<value condition="String.IsEqual(Skin.String(MusicSlideshowDim),80)">CCFFFFFF</value>
+		<value>00FFFFFF</value>
+	</variable>
+	<variable name="MusicSlideshowFadeVar">
+		<value condition="!String.IsEmpty(Skin.String(MusicSlideshowFade))">$INFO[Skin.String(MusicSlideshowFade)]</value>
+		<value>1000</value>
+	</variable>
+	<!-- Anchored by explicit left/width so the three positions can be switched while the screen is
+	     open. They share control ids, and Kodi routes messages to whichever control reports itself
+	     visible - a control in a hidden group still reports visible, so the condition is repeated on
+	     the textbox and scrollbar rather than left on the group alone. -->
+	<include name="MusicLyricsPanel">
+		<definition>
+			<control type="group">
+				<left>$PARAM[left]</left>
+				<top>0</top>
+				<width>$PARAM[width]</width>
+				<bottom>0</bottom>
+				<animation effect="fade" start="0" end="100" time="400">WindowOpen</animation>
+				<animation effect="fade" start="100" end="0" time="300">WindowClose</animation>
+				<animation effect="fade" time="200">VisibleChange</animation>
+				<visible>$PARAM[visible]</visible>
+				<control type="image">
+					<top>0</top>
+					<bottom>0</bottom>
+					<texture colordiffuse="80FFFFFF">dialogs/dialog-bg-nobo.png</texture>
+				</control>
+				<control type="textbox" id="5000">
+					<left>30</left>
+					<top>20</top>
+					<width>$PARAM[textwidth]</width>
+					<bottom>20</bottom>
+					<font>font32</font>
+					<align>center</align>
+					<shadowcolor>black</shadowcolor>
+					<label>$INFO[MusicPlayer.Lyrics]</label>
+					<pagecontrol>5001</pagecontrol>
+					<visible>$PARAM[visible]</visible>
+				</control>
+				<control type="scrollbar" id="5001">
+					<right>12</right>
+					<top>20</top>
+					<width>8</width>
+					<bottom>20</bottom>
+					<visible>$PARAM[visible]</visible>
+				</control>
+			</control>
+		</definition>
+	</include>
+	<include name="MusicSlideshowSettingsContent">
+		<control type="button" id="11201">
+			<label>$LOCALIZE[774]</label>
+			<label2>[B]$INFO[Skin.String(MusicSlideshowPath)][/B]</label2>
+			<include content="DialogSettingButton">
+				<param name="width" value="1000" />
+			</include>
+			<onclick>Skin.SetPath(MusicSlideshowPath)</onclick>
+		</control>
+		<control type="button" id="11202">
+			<label>$LOCALIZE[12378]</label>
+			<label2>[B]$VAR[MusicSlideshowTimeVar] s[/B]</label2>
+			<include content="DialogSettingButton">
+				<param name="width" value="1000" />
+			</include>
+			<onclick condition="String.IsEqual(Skin.String(MusicSlideshowTime),60)">Skin.SetString(MusicSlideshowTime,5)</onclick>
+			<onclick condition="String.IsEqual(Skin.String(MusicSlideshowTime),30)">Skin.SetString(MusicSlideshowTime,60)</onclick>
+			<onclick condition="String.IsEqual(Skin.String(MusicSlideshowTime),20)">Skin.SetString(MusicSlideshowTime,30)</onclick>
+			<onclick condition="String.IsEqual(Skin.String(MusicSlideshowTime),15)">Skin.SetString(MusicSlideshowTime,20)</onclick>
+			<onclick condition="String.IsEmpty(Skin.String(MusicSlideshowTime)) | String.IsEqual(Skin.String(MusicSlideshowTime),10)">Skin.SetString(MusicSlideshowTime,15)</onclick>
+			<onclick condition="String.IsEqual(Skin.String(MusicSlideshowTime),5)">Skin.SetString(MusicSlideshowTime,10)</onclick>
+			<enable>!String.IsEmpty(Skin.String(MusicSlideshowPath))</enable>
+		</control>
+		<control type="button" id="11203">
+			<label>$LOCALIZE[352]</label>
+			<label2>[B]$VAR[MusicSlideshowDimLabelVar][/B]</label2>
+			<include content="DialogSettingButton">
+				<param name="width" value="1000" />
+			</include>
+			<onclick condition="String.IsEqual(Skin.String(MusicSlideshowDim),80)">Skin.SetString(MusicSlideshowDim,0)</onclick>
+			<onclick condition="String.IsEqual(Skin.String(MusicSlideshowDim),60)">Skin.SetString(MusicSlideshowDim,80)</onclick>
+			<onclick condition="String.IsEqual(Skin.String(MusicSlideshowDim),40)">Skin.SetString(MusicSlideshowDim,60)</onclick>
+			<onclick condition="String.IsEqual(Skin.String(MusicSlideshowDim),20)">Skin.SetString(MusicSlideshowDim,40)</onclick>
+			<onclick condition="String.IsEmpty(Skin.String(MusicSlideshowDim)) | String.IsEqual(Skin.String(MusicSlideshowDim),0)">Skin.SetString(MusicSlideshowDim,20)</onclick>
+			<enable>!String.IsEmpty(Skin.String(MusicSlideshowPath))</enable>
+		</control>
+		<control type="button" id="11204">
+			<label>$LOCALIZE[31900]</label>
+			<label2>[B]$VAR[MusicSlideshowFadeVar] ms[/B]</label2>
+			<include content="DialogSettingButton">
+				<param name="width" value="1000" />
+			</include>
+			<onclick condition="String.IsEqual(Skin.String(MusicSlideshowFade),2000)">Skin.SetString(MusicSlideshowFade,0)</onclick>
+			<onclick condition="String.IsEmpty(Skin.String(MusicSlideshowFade)) | String.IsEqual(Skin.String(MusicSlideshowFade),1000)">Skin.SetString(MusicSlideshowFade,2000)</onclick>
+			<onclick condition="String.IsEqual(Skin.String(MusicSlideshowFade),500)">Skin.SetString(MusicSlideshowFade,1000)</onclick>
+			<onclick condition="String.IsEqual(Skin.String(MusicSlideshowFade),250)">Skin.SetString(MusicSlideshowFade,500)</onclick>
+			<onclick condition="String.IsEqual(Skin.String(MusicSlideshowFade),0)">Skin.SetString(MusicSlideshowFade,250)</onclick>
+			<enable>!String.IsEmpty(Skin.String(MusicSlideshowPath))</enable>
+		</control>
+	</include>
+	<!-- multiimage timing tags only take literal numbers, so each setting value maps to its own include.
+	     Conditional includes are re-evaluated when the window opens, so changes apply on the next open. -->
+	<include name="MusicSlideshowTiming">
+		<include condition="String.IsEqual(Skin.String(MusicSlideshowTime),5)">MusicSlideshowTime5</include>
+		<include condition="String.IsEmpty(Skin.String(MusicSlideshowTime)) | String.IsEqual(Skin.String(MusicSlideshowTime),10)">MusicSlideshowTime10</include>
+		<include condition="String.IsEqual(Skin.String(MusicSlideshowTime),15)">MusicSlideshowTime15</include>
+		<include condition="String.IsEqual(Skin.String(MusicSlideshowTime),20)">MusicSlideshowTime20</include>
+		<include condition="String.IsEqual(Skin.String(MusicSlideshowTime),30)">MusicSlideshowTime30</include>
+		<include condition="String.IsEqual(Skin.String(MusicSlideshowTime),60)">MusicSlideshowTime60</include>
+		<include condition="String.IsEqual(Skin.String(MusicSlideshowFade),0)">MusicSlideshowFade0</include>
+		<include condition="String.IsEqual(Skin.String(MusicSlideshowFade),250)">MusicSlideshowFade250</include>
+		<include condition="String.IsEqual(Skin.String(MusicSlideshowFade),500)">MusicSlideshowFade500</include>
+		<include condition="String.IsEmpty(Skin.String(MusicSlideshowFade)) | String.IsEqual(Skin.String(MusicSlideshowFade),1000)">MusicSlideshowFade1000</include>
+		<include condition="String.IsEqual(Skin.String(MusicSlideshowFade),2000)">MusicSlideshowFade2000</include>
+	</include>
+	<include name="MusicSlideshowTime5"><timeperimage>5000</timeperimage></include>
+	<include name="MusicSlideshowTime10"><timeperimage>10000</timeperimage></include>
+	<include name="MusicSlideshowTime15"><timeperimage>15000</timeperimage></include>
+	<include name="MusicSlideshowTime20"><timeperimage>20000</timeperimage></include>
+	<include name="MusicSlideshowTime30"><timeperimage>30000</timeperimage></include>
+	<include name="MusicSlideshowTime60"><timeperimage>60000</timeperimage></include>
+	<include name="MusicSlideshowFade0"><fadetime>0</fadetime></include>
+	<include name="MusicSlideshowFade250"><fadetime>250</fadetime></include>
+	<include name="MusicSlideshowFade500"><fadetime>500</fadetime></include>
+	<include name="MusicSlideshowFade1000"><fadetime>1000</fadetime></include>
+	<include name="MusicSlideshowFade2000"><fadetime>2000</fadetime></include>
+</includes>
