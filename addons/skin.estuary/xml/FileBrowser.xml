@@ -7,24 +7,25 @@
 			<centerleft>50%</centerleft>
 			<centertop>50%</centertop>
 			<width>1300</width>
-			<height>850</height>
+			<height>930</height>
 			<include content="DialogBackgroundCommons">
 				<param name="width" value="1300" />
-				<param name="height" value="850" />
+				<param name="height" value="930" />
 				<param name="header_label" value="" />
 				<param name="header_id" value="411" />
 			</include>
 			<control type="grouplist" id="9000">
-				<left>990</left>
-				<top>85</top>
-				<width>400</width>
-				<height>400</height>
+				<left>0</left>
+				<top>805</top>
+				<width>1300</width>
+				<height>100</height>
+				<align>center</align>
 				<itemgap>dialogbuttons_itemgap</itemgap>
-				<orientation>vertical</orientation>
-				<onleft>450</onleft>
-				<onright>450</onright>
-				<onup>9000</onup>
-				<ondown>9000</ondown>
+				<orientation>horizontal</orientation>
+				<onleft>9000</onleft>
+				<onright>9000</onright>
+				<onup>450</onup>
+				<ondown>450</ondown>
 				<include content="DefaultDialogButton">
 					<param name="id" value="413" />
 					<param name="label" value="$LOCALIZE[186]" />
@@ -45,21 +46,22 @@
 				</include>
 			</control>
 			<control type="image">
-				<left>1010</left>
-				<top>420</top>
-				<width>260</width>
-				<height>380</height>
-				<aspectratio aligny="bottom">keep</aspectratio>
+				<left>0</left>
+				<top>80</top>
+				<width>1300</width>
+				<height>740</height>
+				<texture border="40">buttons/dialogbutton-nofo.png</texture>
+			</control>
+			<control type="image">
+				<left>995</left>
+				<top>100</top>
+				<width>275</width>
+				<height>700</height>
+				<aspectratio>keep</aspectratio>
 				<bordertexture colordiffuse="border_alpha">colors/black.png</bordertexture>
 				<bordersize>4</bordersize>
 				<texture border="4" background="true">$INFO[ListItem.Icon]</texture>
-			</control>
-			<control type="image">
-				<left>0</left>
-				<top>80</top>
-				<width>980</width>
-				<height>740</height>
-				<texture border="40">buttons/dialogbutton-nofo.png</texture>
+				<visible>!$EXP[filebrowser_choosing_art]</visible>
 			</control>
 			<control type="panel" id="450">
 				<left>20</left>
@@ -128,7 +130,51 @@
 				<ondown>451</ondown>
 				<pagecontrol>60</pagecontrol>
 				<scrolltime>200</scrolltime>
-				<itemlayout height="70" width="940">
+				<itemlayout height="70" width="475" condition="$EXP[filebrowser_choosing_art]">
+					<control type="image">
+						<left>10</left>
+						<top>10</top>
+						<width>50</width>
+						<height>50</height>
+						<texture>$INFO[ListItem.Icon]</texture>
+						<aspectratio>keep</aspectratio>
+					</control>
+					<control type="label">
+						<left>75</left>
+						<top>0</top>
+						<right>95</right>
+						<height>70</height>
+						<aligny>center</aligny>
+						<label>$INFO[ListItem.Label]</label>
+					</control>
+				</itemlayout>
+				<focusedlayout height="70" width="475" condition="$EXP[filebrowser_choosing_art]">
+					<control type="image">
+						<left>0</left>
+						<top>0</top>
+						<right>75</right>
+						<height>71</height>
+						<visible>Control.HasFocus(451)</visible>
+						<texture colordiffuse="button_focus">lists/focus.png</texture>
+					</control>
+					<control type="image">
+						<left>10</left>
+						<top>10</top>
+						<width>50</width>
+						<height>50</height>
+						<texture>$INFO[ListItem.Icon]</texture>
+						<aspectratio>keep</aspectratio>
+					</control>
+					<control type="label">
+						<left>75</left>
+						<top>0</top>
+						<right>95</right>
+						<height>70</height>
+						<aligny>center</aligny>
+						<label>$INFO[ListItem.Label]</label>
+					</control>
+				</focusedlayout>
+				<itemlayout height="70" width="940" condition="!$EXP[filebrowser_choosing_art]">
 					<control type="image">
 						<left>10</left>
 						<top>10</top>
@@ -146,7 +192,7 @@
 						<label>$INFO[ListItem.Label]</label>
 					</control>
 				</itemlayout>
-				<focusedlayout height="70" width="940">
+				<focusedlayout height="70" width="940" condition="!$EXP[filebrowser_choosing_art]">
 					<control type="image">
 						<left>0</left>
 						<top>0</top>
@@ -181,6 +227,18 @@
 				<onleft>450</onleft>
 				<onright>9000</onright>
 				<orientation>vertical</orientation>
+				<animation effect="slide" end="-540,0" time="0" condition="$EXP[filebrowser_choosing_art]">Conditional</animation>
+			</control>
+			<control type="image">
+				<left>450</left>
+				<top>100</top>
+				<width>825</width>
+				<height>700</height>
+				<aspectratio>keep</aspectratio>
+				<bordertexture colordiffuse="border_alpha">colors/black.png</bordertexture>
+				<bordersize>4</bordersize>
+				<texture border="4" background="true">$INFO[ListItem.Icon]</texture>
+				<visible>$EXP[filebrowser_choosing_art]</visible>
 			</control>
 			<control type="label" id="412">
 				<description>Path label</description>
@@ -208,8 +266,8 @@
 		<include content="UpDownArrows">
 			<param name="container_id" value="450" />
 			<param name="posx" value="830" />
-			<param name="up_posy" value="50" />
-			<param name="down_posy" value="980" />
+			<param name="up_posy" value="10" />
+			<param name="down_posy" value="1020" />
 			<param name="visible" value="!System.HasActiveModalDialog" />
 		</include>
 	</controls>
